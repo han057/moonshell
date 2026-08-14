@@ -12,5 +12,5 @@ fn main() {
         .read_line(&mut input)
         .expect("Failed to read line");
 
-    print!("{input}: command not found");
+    print!("{}: command not found", input.trim_end());
 }
