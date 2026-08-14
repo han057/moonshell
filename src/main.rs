@@ -4,13 +4,13 @@ use std::io::{self, Write};
 fn main() {
     // TODO: Uncomment the code below to pass the first stage
     let mut input = String::new();
-    print!("$ ");
-    io::stdout()
-        .flush()
-        .unwrap();
-    io::stdin()
-        .read_line(&mut input)
-        .expect("Failed to read line");
+    loop {
+        print!("$ ");
+        io::stdout().flush().unwrap();
+        io::stdin()
+            .read_line(&mut input)
+            .expect("Failed to read line");
 
-    print!("{}: command not found", input.trim_end());
+        print!("{}: command not found \n", input.trim_end());
+    }
 }
