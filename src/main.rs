@@ -12,5 +12,6 @@ fn main() {
             .expect("Failed to read line");
 
         print!("{}: command not found \n", input.trim_end());
+        io::stdout().flush().unwrap();
     }
 }
