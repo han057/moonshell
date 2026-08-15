@@ -25,7 +25,7 @@ fn main() {
             if BUILTIN_COMMANDS.contains(&lookup_command) {
                 println!("{} is a shell builtin", lookup_command);
             } else {
-                println!("{}: command not found", lookup_command.trim());
+                println!("{}: not found", lookup_command.trim());
             }
         } else if command.starts_with(ECHO) {
             let end_idx = ECHO.len();
