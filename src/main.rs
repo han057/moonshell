@@ -2,6 +2,7 @@
 use std::io::{self, Write};
 
 const EXIT:&str = "exit";
+const ECHO:&str = "echo";
 
 fn main() {
     // TODO: Uncomment the code below to pass the first stage
@@ -13,8 +14,14 @@ fn main() {
             .read_line(&mut input)
             .expect("Failed to read line");
 
-        if EXIT == input.trim() {
+        let command = input.trim();
+
+        if EXIT == command {
             break;
+        }
+
+        if ECHO == command {
+            println!("command");
         }
 
         println!("{}: command not found", input.trim());
