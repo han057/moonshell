@@ -11,7 +11,7 @@ fn main() {
             .read_line(&mut input)
             .expect("Failed to read line");
 
-        print!("{}: command not found \n", input.trim_end());
+        println!("{}: command not found", input.trim_end());
         io::stdout().flush().unwrap();
     }
 }
