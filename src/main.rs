@@ -22,7 +22,7 @@ fn main() {
 
         if command.starts_with(ECHO) {
             let end_idx = ECHO.len();
-            let output_text = &command[end_idx..];
+            let output_text = &command[1 + end_idx..];
             println!("{}", output_text);
             continue;
         }
