@@ -20,8 +20,11 @@ fn main() {
             break;
         }
 
-        if ECHO == command {
-            println!("command");
+        if command.starts_with(ECHO) {
+            let end_idx = ECHO.len();
+            let output_text = &command[end_idx..];
+            println!("{}", output_text);
+            continue;
         }
 
         println!("{}: command not found", input.trim());
