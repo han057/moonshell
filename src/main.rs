@@ -10,7 +10,6 @@ const BUILTIN_COMMANDS: [&str; 3] = [EXIT, ECHO, TYPE];
 fn main() {
     // TODO: Uncomment the code below to pass the first stage
     let path = env::var("PATH").unwrap_or_else(|_| "/usr/bin/".to_string());
-    println!("{}", path);
 
     loop {
         let mut input = String::new();
