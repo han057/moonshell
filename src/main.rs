@@ -1,6 +1,5 @@
-use is_executable::is_executable;
-#[allow(unused_imports)]
 use std::io::{self, Write};
+use std::os::unix::fs::PermissionsExt;
 use std::{env, fs};
 
 const EXIT: &str = "exit";
@@ -55,9 +54,16 @@ fn get_type(full_command: Vec<&str>, env_path: &str) -> Result<(), io::Error> {
         for entry in entries {
             let entry = entry?;
             let path = entry.path();
-            if path.is_file() && path.ends_with(command) && is_executable(path) {
-                println!("{} is {}", command, path.display());
-                return Ok(());
+
+            if path.is_file()
+                && path.ends_with(command)
+                && let Ok(metadata) = fs::metadata(&path)
+            {
+                let mode = metadata.permissions().mode();
+                if mode & 0o111 != 0 {
+                    println!("{} is {}", command, path.display());
+                    return Ok(());
+                }
             }
         }
     }
