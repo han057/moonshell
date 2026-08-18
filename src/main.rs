@@ -1,3 +1,4 @@
+use is_executable::is_executable;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 use std::{env, fs};
@@ -54,7 +55,7 @@ fn get_type(full_command: Vec<&str>, env_path: &str) -> Result<(), io::Error> {
         for entry in entries {
             let entry = entry?;
             let path = entry.path();
-            if path.is_file() && path.ends_with(command) {
+            if path.is_file() && path.ends_with(command) && is_executable(path) {
                 println!("{} is {}", command, path.display());
                 return Ok(());
             }
